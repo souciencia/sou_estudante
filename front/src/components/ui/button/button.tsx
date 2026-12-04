@@ -7,7 +7,12 @@ import type {
 import type { Module } from '@/lib/module'
 import { cn } from '@/utils/cn'
 
-export type ButtonVariant = 'chip' | 'solid' | 'outline' | 'translucid'
+export type ButtonVariant =
+  | 'chip'
+  | 'solid'
+  | 'outline'
+  | 'translucid'
+  | 'light'
 export type ButtonSize = 'normal' | 'big'
 
 interface ButtonProps
@@ -29,6 +34,8 @@ const variantStyles = (v: ButtonVariant, active: boolean) => {
       return 'border-accent bg-transparent text-accent-deep hover:bg-accent/10'
     case 'translucid':
       return 'border-on-dark bg-on-dark/[.08] text-on-dark hover:bg-on-dark/[.16]'
+    case 'light':
+      return 'border-transparent bg-surface-lv2 text-fg hover:bg-surface-lv2/90'
     default:
       return active
         ? 'border-accent/70 bg-accent/10 text-accent-fg'
