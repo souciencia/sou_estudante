@@ -8,6 +8,7 @@ import (
 // SearchFilterParams contém parâmetros opcionais de filtragem e ordenação
 type SearchFilterParams struct {
 	UF         []string
+	IES        []string
 	Municipio  []string
 	Turno      []string
 	Grau       []string

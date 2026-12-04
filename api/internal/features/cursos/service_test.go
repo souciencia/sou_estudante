@@ -54,6 +54,7 @@ func TestBuscarCursosComFiltrosCumulativos(t *testing.T) {
 
 	filters := SearchFilterParams{
 		UF:         []string{"SP", "RJ"},
+		IES:        []string{"Unifesp", "USP"},
 		Turno:      []string{"Noturno", "Diurno"},
 		Grau:       []string{"Bacharelado"},
 		Categoria:  []string{"Pública Federal"},
@@ -84,6 +85,7 @@ func TestBuscarCursosComFiltrosCumulativos(t *testing.T) {
 	want := map[string]string{
 		"q":          "engenharia",
 		"uf":         "SP,RJ",
+		"ies":        "Unifesp,USP",
 		"turno":      "Noturno,Diurno",
 		"grau":       "Bacharelado",
 		"categoria":  "Pública Federal",

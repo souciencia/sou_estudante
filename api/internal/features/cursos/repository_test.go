@@ -187,6 +187,20 @@ func TestBuildFilterClausesUFUsaCampoKeyword(t *testing.T) {
 	}
 }
 
+// O filtro de instituição casa o nome exato da IES (campo "exato", que ignora
+// caixa e acentos), porque a escolha vem do autocomplete já normalizado.
+func TestBuildFilterClausesIESFiltraPorNomeExato(t *testing.T) {
+	clauses := buildFilterClauses(SearchFilterParams{IES: []string{"Unifesp"}})
+	if len(clauses) != 1 {
+		t.Fatalf("esperado 1 cláusula, obtido %d", len(clauses))
+	}
+
+	terms := termsNodeFrom(t, clauses[0])
+	if got := terms["instituicao.no_ies.exato"]; !reflect.DeepEqual(got, []string{"Unifesp"}) {
+		t.Errorf("instituicao.no_ies.exato = %v, esperado [Unifesp]", got)
+	}
+}
+
 func TestBuildFilterClausesEnadeUsaCampoKeyword(t *testing.T) {
 	clauses := buildFilterClauses(SearchFilterParams{Enade: []string{"5"}})
 	if len(clauses) != 1 {

@@ -30,7 +30,7 @@ func parseExactParam(raw string) bool {
 }
 
 // ServeHTTP implementa http.Handler
-// GET /cursos?q={termo}&page={page}&limit={limit}&uf={uf}&turno={turno}&grau={grau}&categoria={categoria}&modalidade={modalidade}&enade={enade}&ingresso={ingresso}&sort={sort}
+// GET /cursos?q={termo}&page={page}&limit={limit}&uf={uf}&ies={ies}&municipio={municipio}&turno={turno}&grau={grau}&categoria={categoria}&modalidade={modalidade}&enade={enade}&ingresso={ingresso}&sort={sort}
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	query := strings.TrimSpace(r.URL.Query().Get("q"))
 	if query == "" {
@@ -42,6 +42,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	filters := SearchFilterParams{
 		UF:         httpx.SplitCSV(r.URL.Query()["uf"]),
+		IES:        httpx.SplitCSV(r.URL.Query()["ies"]),
 		Municipio:  httpx.SplitCSV(r.URL.Query()["municipio"]),
 		Turno:      httpx.SplitCSV(r.URL.Query()["turno"]),
 		Grau:       httpx.SplitCSV(r.URL.Query()["grau"]),
