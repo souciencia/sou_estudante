@@ -13,6 +13,7 @@ import (
 
 	"api_estudante/internal/config"
 	"api_estudante/internal/elasticsearch"
+	"api_estudante/internal/features/busca"
 	"api_estudante/internal/features/cursos"
 	"api_estudante/internal/features/ies"
 	"api_estudante/internal/features/municipios"
@@ -78,6 +79,9 @@ func newRouter(esClient *es.Client, cfg *config.Config) http.Handler {
 
 	sugestaoRepo := sugestoes.NewElasticsearchRepository(esClient, config.LatestIndexName(cfg.DictIndexName), "no_curso", "")
 	mux.Handle("GET /cursos/sugestoes", &sugestoes.Handler{Service: sugestoes.NewService(sugestaoRepo)})
+
+	buscaRepo := busca.NewElasticsearchRepository(esClient, config.LatestIndexName(cfg.CursosIndexName))
+	mux.Handle("GET /busca/sugestoes", &busca.Handler{Service: busca.NewService(buscaRepo)})
 
 	iesRepo := ies.NewElasticsearchRepository(esClient, config.LatestIndexName(cfg.IESIndexName))
 	iesService := ies.NewService(iesRepo)

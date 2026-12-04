@@ -114,6 +114,16 @@
   --color-accent-fg: var(--color-m1-deep);
   --color-accent-tag: var(--color-m1-tag);
 
+  /* Cores · Subcampos da barra de busca (curso/instituição/município) */
+  --color-sb-accent: var(--color-sb-curso);
+  --color-sb-deep: var(--color-sb-curso-deep);
+  --color-sb-curso: oklch(56% 0.121 158);
+  --color-sb-curso-deep: oklch(45% 0.1 158);
+  --color-sb-ies: oklch(52% 0.19 302);
+  --color-sb-ies-deep: oklch(42% 0.16 302);
+  --color-sb-municipio: oklch(40% 0.02 260);
+  --color-sb-municipio-deep: oklch(30% 0.02 260);
+
   /*  Tipografia · Famílias */
   --font-mono: "DM Mono", ui-monospace, monospace; /* dados numéricos */
   --font-display: "Source Sans 3", system-ui, sans-serif; /* títulos */
@@ -185,6 +195,20 @@
   --color-accent-deep: var(--color-m5-deep);
   --color-accent-fg: var(--color-m5-deep);
   --color-accent-tag: var(--color-m5-tag);
+}
+
+/* Subcampos da barra de busca (Scoped-Variable, independente do módulo) */
+[data-sb-field="curso"] {
+  --color-sb-accent: var(--color-sb-curso);
+  --color-sb-deep: var(--color-sb-curso-deep);
+}
+[data-sb-field="instituicao"] {
+  --color-sb-accent: var(--color-sb-ies);
+  --color-sb-deep: var(--color-sb-ies-deep);
+}
+[data-sb-field="municipio"] {
+  --color-sb-accent: var(--color-sb-municipio);
+  --color-sb-deep: var(--color-sb-municipio-deep);
 }
 
 /* Temas do Callout (Scoped-Variable Pattern, sem React Context) */

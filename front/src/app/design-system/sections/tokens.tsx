@@ -24,6 +24,14 @@ export function Tokens() {
         </SwatchGrid>
       </SubSection>
 
+      <SubSection title="Subcampos da barra de busca">
+        <SwatchGrid>
+          {SEARCH_BAR_COLORS.map(({ token, name, value }) => (
+            <Swatch key={token} token={token} name={name} value={value} />
+          ))}
+        </SwatchGrid>
+      </SubSection>
+
       <SubSection title="Neutros e superfícies">
         <SwatchGrid>
           {NEUTRAL_COLORS.map(({ token, name, value }) => (
@@ -139,6 +147,35 @@ const FEEDBACK_COLORS = [
     token: '--color-info-surface',
     name: 'info surface',
     value: 'oklch(100% 0 0)',
+  },
+]
+
+const SEARCH_BAR_COLORS = [
+  {
+    token: '--color-sb-curso',
+    name: 'sb curso',
+    value: 'oklch(56% 0.121 158)',
+  },
+  {
+    token: '--color-sb-curso-deep',
+    name: 'sb curso deep',
+    value: 'oklch(45% 0.1 158)',
+  },
+  { token: '--color-sb-ies', name: 'sb ies', value: 'oklch(52% 0.19 302)' },
+  {
+    token: '--color-sb-ies-deep',
+    name: 'sb ies deep',
+    value: 'oklch(42% 0.16 302)',
+  },
+  {
+    token: '--color-sb-municipio',
+    name: 'sb municipio',
+    value: 'oklch(40% 0.02 260)',
+  },
+  {
+    token: '--color-sb-municipio-deep',
+    name: 'sb municipio deep',
+    value: 'oklch(30% 0.02 260)',
   },
 ]
 

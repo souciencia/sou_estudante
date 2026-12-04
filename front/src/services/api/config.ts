@@ -15,6 +15,7 @@ export const API_CONFIG = {
   ENDPOINTS: {
     SEARCH_CURSOS: '/cursos',
     SUGESTOES_CURSOS: '/cursos/sugestoes',
+    SUGESTOES_BUSCA: '/busca/sugestoes',
     DETAIL_CURSO: (id: string) => `/cursos/${encodeURIComponent(id)}`,
     SEARCH_IES: '/ies',
     DETAIL_IES: (id: string) => `/ies/${encodeURIComponent(id)}`,

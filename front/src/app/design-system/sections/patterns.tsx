@@ -2,6 +2,10 @@
 
 import { useState } from 'react'
 import { MunicipioFilter } from '@/components/search/municipio-filter/municipio-filter'
+import {
+  SearchBar,
+  type SearchBarSelection,
+} from '@/components/search/search-bar'
 import { Button } from '@/components/ui/button/button'
 import { SkeletonCard } from '@/components/ui/card/skeleton-card'
 import { ErrorMessage } from '@/components/ui/error-message'
@@ -15,6 +19,50 @@ const MUNICIPIOS_DEMO = [
   { codigo: '3548708', nome: 'São Bernardo do Campo' },
   { codigo: '3520509', nome: 'Indaiatuba' },
 ]
+
+const emptySuggestions = () => ({ sugestoes: [], isLoading: false })
+
+function SearchBarDemo({
+  defaultSelection,
+}: {
+  defaultSelection?: SearchBarSelection
+}) {
+  return (
+    <SearchBar
+      module="1"
+      defaultSelection={defaultSelection}
+      onSubmit={() => {}}
+      className="max-w-3xl"
+    >
+      <SearchBar.Field
+        id="curso"
+        label="curso"
+        placeholder="Ex.: Terapia Ocupacional"
+        listLabel="Sugestões de cursos"
+        allowFreeText
+        debounceMs={0}
+        useSuggestions={emptySuggestions}
+      />
+      <SearchBar.Field
+        id="instituicao"
+        label="instituição"
+        placeholder="Ex.: Unifesp"
+        listLabel="Sugestões de instituições"
+        debounceMs={0}
+        useSuggestions={emptySuggestions}
+      />
+      <SearchBar.Field
+        id="municipio"
+        label="município"
+        placeholder="Ex.: São Paulo"
+        listLabel="Sugestões de municípios"
+        debounceMs={0}
+        useSuggestions={emptySuggestions}
+      />
+      <SearchBar.Submit>Buscar</SearchBar.Submit>
+    </SearchBar>
+  )
+}
 
 function MunicipioFilterDemo() {
   const [selected, setSelected] = useState<string[]>(['3550308'])
@@ -57,6 +105,19 @@ export function Patterns() {
 
       <SubSection title="Menu de municípios (multi-select)">
         <MunicipioFilterDemo />
+      </SubSection>
+
+      <SubSection title="Barra de busca facetada (curso + instituição + município)">
+        <div className="space-y-6">
+          <SearchBarDemo />
+          <SearchBarDemo
+            defaultSelection={{
+              curso: { nome: 'Terapia Ocupacional' },
+              instituicao: { nome: 'Universidade Federal de São Paulo' },
+              municipio: { nome: 'Santos', codigo: '3548500' },
+            }}
+          />
+        </div>
       </SubSection>
 
       <SubSection title="Acento escopado por módulo (mesmo componente)">
