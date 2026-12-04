@@ -47,7 +47,7 @@ interface InfoCardProps {
 
 function InfoCard({ icon: Icon, title, source, children }: InfoCardProps) {
   return (
-    <Card className='lg:p-8'>
+    <Card className="lg:p-8">
       <Card.Header className="items-center gap-3">
         <IconTile>
           <Icon className="size-4" />
@@ -122,10 +122,7 @@ export default function Home() {
         />
 
         <div className="gap-4 flex flex-col md:p-4 lg:p-7">
-          <InfoCard
-            icon={GraduationCap}
-            title="O que é o Conceito Enade?"
-          >
+          <InfoCard icon={GraduationCap} title="O que é o Conceito Enade?">
             <p>
               O Enade avalia o desempenho dos estudantes que estão concluindo o
               curso, comparando o que aprenderam com os conteúdos e as
@@ -156,10 +153,7 @@ export default function Home() {
             </p>
           </InfoCard>
 
-          <InfoCard
-            icon={TrendingDown}
-            title="O que é a taxa de desistência?"
-          >
+          <InfoCard icon={TrendingDown} title="O que é a taxa de desistência?">
             <p>
               Mostra a proporção de estudantes que ingressaram no curso e
               deixaram de frequentá-lo ao longo de cinco anos. Por isso, o dado
@@ -216,10 +210,7 @@ export default function Home() {
             </p>
           </InfoCard>
 
-          <InfoCard
-            icon={MapPin}
-            title="Onde o curso é oferecido?"
-          >
+          <InfoCard icon={MapPin} title="Onde o curso é oferecido?">
             <p>
               Nos cursos presenciais, o painel mostra o município onde o curso é
               ofertado, segundo o Censo da Educação Superior.

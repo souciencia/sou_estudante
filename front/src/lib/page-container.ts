@@ -9,11 +9,7 @@ const INNER_PATHS = [
   '/equipe',
 ] as const
 
-export type PageContainer =
-  | 'home'
-  | 'pages'
-  | 'detail'
-  | 'full'
+export type PageContainer = 'home' | 'pages' | 'detail' | 'full'
 
 /**
  * Tipo de contêiner conforme o caminho: a home e as páginas de lista

@@ -56,7 +56,9 @@ export function SearchResultItem({ curso, module, to }: SearchResultItemProps) {
   tags.push(<TagEnade key="enade" level={conceitoEnade} />)
   if (gratuito) tags.push({ label: 'Gratuito', tone: 'destak' })
   if (temSisu) tags.push({ label: 'Com vagas no Sisu', tone: 'destak' })
-  if (vagasTag) { tags.push({ label: vagasTag })}
+  if (vagasTag) {
+    tags.push({ label: vagasTag })
+  }
   if (modalidade) tags.push(modalidade)
   if (turno && turno.toLowerCase() !== modalidade.toLowerCase()) {
     tags.push(turno)
