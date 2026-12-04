@@ -85,7 +85,9 @@ describe('SearchResultItem', () => {
     )
 
     expect(
-      screen.getByRole('switch', { name: 'Incluído na comparação' }),
+      screen.getByRole('switch', {
+        name: 'Adicionado na Comparação (1 de 5)',
+      }),
     ).toHaveAttribute('aria-checked', 'true')
   })
 
@@ -96,7 +98,9 @@ describe('SearchResultItem', () => {
       screen.getByRole('switch', { name: 'Incluir na comparação' }),
     )
     fireEvent.click(
-      screen.getByRole('switch', { name: 'Incluído na comparação' }),
+      screen.getByRole('switch', {
+        name: 'Adicionado na Comparação (1 de 5)',
+      }),
     )
 
     expect(
