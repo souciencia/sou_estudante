@@ -77,6 +77,11 @@ export const Footer = ({ className }: FooterProps) => {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/equipe" className={LINK}>
+                    Equipe
+                  </Link>
+                </li>
+                <li>
                   <a
                     href="https://souciencia.unifesp.br/"
                     target="_blank"
