@@ -49,5 +49,17 @@ describe('CompareBar', () => {
       'href',
       '/comparar',
     )
+    expect(screen.getByRole('button', { name: 'Limpar' })).toBeInTheDocument()
+  })
+
+  it('limpa a lista ao clicar em Limpar', () => {
+    renderBar(['101', '102'])
+
+    fireEvent.click(screen.getByRole('button', { name: 'seed' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Limpar' }))
+
+    expect(
+      screen.queryByRole('link', { name: /Comparar/ }),
+    ).not.toBeInTheDocument()
   })
 })

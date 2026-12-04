@@ -21,7 +21,7 @@ describe('CompareCourseLink', () => {
     expect(toggle).toHaveAttribute('aria-checked', 'false')
   })
 
-  it('alterna para "Incluído na comparação" ao ativar', () => {
+  it('alterna para "Adicionado na Comparação (1 de 5)" ao ativar', () => {
     renderLink(101)
 
     fireEvent.click(
@@ -29,7 +29,9 @@ describe('CompareCourseLink', () => {
     )
 
     expect(
-      screen.getByRole('switch', { name: 'Incluído na comparação' }),
+      screen.getByRole('switch', {
+        name: 'Adicionado na Comparação (1 de 5)',
+      }),
     ).toHaveAttribute('aria-checked', 'true')
   })
 
@@ -40,7 +42,9 @@ describe('CompareCourseLink', () => {
       screen.getByRole('switch', { name: 'Incluir na comparação' }),
     )
     fireEvent.click(
-      screen.getByRole('switch', { name: 'Incluído na comparação' }),
+      screen.getByRole('switch', {
+        name: 'Adicionado na Comparação (1 de 5)',
+      }),
     )
 
     expect(

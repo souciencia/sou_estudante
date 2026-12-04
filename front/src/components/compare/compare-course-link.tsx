@@ -4,7 +4,7 @@ import { useId } from 'react'
 import type { Module } from '@/lib/module'
 import { cn } from '@/utils/cn'
 import { Switch } from '../ui/switch/switch'
-import { useCompareCursos } from './compare-provider'
+import { MAX_COMPARE, useCompareCursos } from './compare-provider'
 
 export interface CompareCourseLinkProps {
   /** Id (sequencial) do curso a incluir/remover da comparação. */
@@ -18,11 +18,13 @@ export function CompareCourseLink({
   module,
   className,
 }: CompareCourseLinkProps) {
-  const { isSelected, toggle } = useCompareCursos()
+  const { ids, isSelected, toggle } = useCompareCursos()
   const id = String(courseId)
   const selected = isSelected(id)
   const labelId = useId()
-  const label = selected ? 'Incluído na comparação' : 'Incluir na comparação'
+  const label = selected
+    ? `Adicionado na Comparação (${ids.length} de ${MAX_COMPARE})`
+    : 'Incluir na comparação'
 
   return (
     <div

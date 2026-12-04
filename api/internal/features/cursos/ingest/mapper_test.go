@@ -186,6 +186,26 @@ func TestToDocumentSemNuAnoCensoDeixaEdicaoVazia(t *testing.T) {
 	}
 }
 
+func TestMapNoGrauAcademico(t *testing.T) {
+	casos := []struct {
+		nome  string
+		valor string
+		want  string
+	}{
+		{"nao aplicavel simples", "NÃO APLICÁVEL", "Não Aplicável"},
+		{"nao aplicavel com complemento", "NÃO APLICÁVEL (CURSOS COM NÍVEL ACADÊMICO IGUAL A SEQUENCIAL DE FORMAÇÃO ESPECÍFICA OU CURSOS DE ÁREA BÁSICA DE INGRESSO)", "Não Aplicável"},
+		{"grau normal", "BACHARELADO", "Bacharelado"},
+	}
+
+	for _, caso := range casos {
+		t.Run(caso.nome, func(t *testing.T) {
+			if got := mapNoGrauAcademico(caso.valor); got != caso.want {
+				t.Errorf("mapNoGrauAcademico(%q) = %q, esperado %q", caso.valor, got, caso.want)
+			}
+		})
+	}
+}
+
 func TestMapConceitoFaixaEnade(t *testing.T) {
 	casos := []struct {
 		nome  string

@@ -1,6 +1,8 @@
 package ingest
 
 import (
+	"strings"
+
 	"api_estudante/internal/features/cursos"
 	"api_estudante/internal/textcase"
 )
@@ -78,7 +80,7 @@ func mapCurso(src SourceRecord) cursos.DadosCurso {
 		NoCurso:            textcase.Title(src.CursoNoCurso),
 		TpDimensao:         src.CursoTpDimensao,
 		TpGrauAcademico:    intToStr(src.CursoTpGrauAcademico),
-		NoGrauAcademico:    textcase.Title(src.CursoNoGrauAcademico),
+		NoGrauAcademico:    mapNoGrauAcademico(src.CursoNoGrauAcademico),
 		InGratuito:         intToBool(src.CursoInGratuito),
 		TpModalidadeEnsino: intToStr(src.CursoTpModalidadeEnsino),
 		NoModalidadeEnsino: textcase.Title(src.CursoNoModalidadeEnsino),
@@ -108,6 +110,15 @@ func mapLocalizacao(src SourceRecord) cursos.Localizacao {
 		NoMunicipio: textcase.Title(src.CursoNoMunicipio),
 		InCapital:   intToBool(src.CursoInCapital),
 	}
+}
+
+// mapNoGrauAcademico normaliza o grau acadêmico. Quando a origem traz
+// "NÃO APLICÁVEL" seguido de qualquer complemento, grava apenas "Não Aplicável".
+func mapNoGrauAcademico(valor string) string {
+	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(valor)), "não aplicável") {
+		return "Não Aplicável"
+	}
+	return textcase.Title(valor)
 }
 
 func mapConceitoFaixaEnade(valor *string) string {
