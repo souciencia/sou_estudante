@@ -112,7 +112,7 @@ export function Patterns() {
           <SearchBarDemo />
           <SearchBarDemo
             defaultSelection={{
-              curso: { nome: 'Terapia Ocupacional' },
+              curso: { nome: 'Medicina' },
               instituicao: { nome: 'Universidade Federal de São Paulo' },
               municipio: { nome: 'Santos', codigo: '3548500' },
             }}
