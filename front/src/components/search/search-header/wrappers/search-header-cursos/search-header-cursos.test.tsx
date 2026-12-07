@@ -7,8 +7,10 @@ import { SearchHeaderCursos } from './search-header-cursos'
 
 const updateParams = vi.fn()
 
+let currentParams = new URLSearchParams()
+
 vi.mock('next/navigation', () => ({
-  useSearchParams: () => new URLSearchParams(),
+  useSearchParams: () => currentParams,
   useRouter: () => ({ push: vi.fn() }),
 }))
 
@@ -27,6 +29,7 @@ vi.mock('@/services/api/use-sugestoes-busca', () => ({
 describe('SearchHeaderCursos', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    currentParams = new URLSearchParams()
     vi.mocked(useSearchCursos).mockReturnValue({
       updateParams,
     } as unknown as ReturnType<typeof useSearchCursos>)
@@ -65,5 +68,28 @@ describe('SearchHeaderCursos', () => {
       municipio: null,
       page: '1',
     })
+  })
+
+  it('troca o código pelo nome do município quando ele carrega', () => {
+    currentParams = new URLSearchParams('municipio=3550308')
+    vi.mocked(useMunicipios).mockReturnValue({
+      municipios: {},
+      isLoading: true,
+      isError: false,
+    })
+
+    const { rerender } = render(<SearchHeaderCursos module="4" />)
+
+    const municipioInput = screen.getByLabelText('município')
+    expect(municipioInput).toHaveValue('3550308')
+
+    vi.mocked(useMunicipios).mockReturnValue({
+      municipios: { SP: [{ codigo: '3550308', nome: 'São Paulo' }] },
+      isLoading: false,
+      isError: false,
+    })
+    rerender(<SearchHeaderCursos module="4" />)
+
+    expect(municipioInput).toHaveValue('São Paulo')
   })
 })

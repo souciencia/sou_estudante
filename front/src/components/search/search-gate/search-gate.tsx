@@ -16,6 +16,8 @@ export interface SearchGateProps {
  * realizada — ou seja, quando o parâmetro `q` da URL atinge o tamanho mínimo.
  * Agnóstico de domínio: cobre cursos, IES e futuros módulos.
  */
+const META_KEYS = new Set(['q', 'page', 'limit', 'to'])
+
 export function SearchGate({
   minQueryLength = 1,
   fallback = null,
@@ -23,7 +25,10 @@ export function SearchGate({
 }: SearchGateProps) {
   const searchParams = useSearchParams()
   const query = searchParams?.get('q')?.trim() ?? ''
-  const hasSearched = query.length >= minQueryLength
+  const hasFilters = searchParams
+    ? [...searchParams.keys()].some((key) => !META_KEYS.has(key))
+    : false
+  const hasSearched = query.length >= minQueryLength || hasFilters
 
   return hasSearched ? children : fallback
 }

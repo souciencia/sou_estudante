@@ -37,7 +37,7 @@ function SearchBarDemo({
       <SearchBar.Field
         id="curso"
         label="curso"
-        placeholder="Ex.: Terapia Ocupacional"
+        placeholder="Ex.: Medicina"
         listLabel="Sugestões de cursos"
         allowFreeText
         debounceMs={0}

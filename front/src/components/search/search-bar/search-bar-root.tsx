@@ -4,6 +4,7 @@ import {
   type FormEvent,
   type ReactNode,
   useCallback,
+  useEffect,
   useRef,
   useState,
 } from 'react'
@@ -42,6 +43,19 @@ export function SearchBarRoot({
     Partial<Record<SearchBarFieldId, HTMLInputElement | null>>
   >({})
   const submitRef = useRef<HTMLButtonElement | null>(null)
+
+  // `defaultSelection` vem da URL e pode mudar de forma assíncrona (ex.: o nome
+  // do município só resolve após o carregamento de `/municipios`). Re-sincroniza
+  // a seleção quando o conteúdo real muda, sem descartar digitação em curso.
+  const defaultSelectionKeyRef = useRef(JSON.stringify(defaultSelection ?? {}))
+
+  useEffect(() => {
+    const key = JSON.stringify(defaultSelection ?? {})
+    if (key !== defaultSelectionKeyRef.current) {
+      defaultSelectionKeyRef.current = key
+      setSelection(defaultSelection ?? {})
+    }
+  }, [defaultSelection])
 
   const select = useCallback((id: SearchBarFieldId, item: SearchBarItem) => {
     setSelection((prev) => ({ ...prev, [id]: item }))
@@ -99,7 +113,7 @@ export function SearchBarRoot({
         onSubmit={handleSubmit}
         className={cn(
           'relative flex flex-col gap-2 font-sans text-fg',
-          'sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-border-primary sm:bg-surface-lv2 sm:py-1.5 sm:pl-4 sm:pr-1.5',
+          'sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-accent-deep/20 sm:bg-surface-lv2 sm:py-2.5 sm:pl-4 sm:pr-1.5',
           className,
         )}
       >

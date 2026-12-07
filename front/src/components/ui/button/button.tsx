@@ -3,6 +3,7 @@ import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
   ReactNode,
+  Ref,
 } from 'react'
 import type { Module } from '@/lib/module'
 import { cn } from '@/utils/cn'
@@ -13,6 +14,7 @@ export type ButtonVariant =
   | 'outline'
   | 'translucid'
   | 'light'
+  | 'dark'
 export type ButtonSize = 'normal' | 'big'
 
 interface ButtonProps
@@ -24,6 +26,8 @@ interface ButtonProps
   s?: ButtonSize
   /** Quando presente, renderiza um link em vez de um botão. */
   href?: string
+  /** Ref do botão (ignorada quando `href` é informado). */
+  ref?: Ref<HTMLButtonElement>
 }
 
 const variantStyles = (v: ButtonVariant, active: boolean) => {
@@ -35,7 +39,13 @@ const variantStyles = (v: ButtonVariant, active: boolean) => {
     case 'translucid':
       return 'border-on-dark bg-on-dark/[.08] text-on-dark hover:bg-on-dark/[.16]'
     case 'light':
-      return 'border-transparent bg-surface-lv2 text-fg hover:bg-surface-lv2/90'
+      return `border-transparent bg-surface-lv2 text-fg 
+              hover:bg-surface-lv2/90']`
+    case 'dark':
+      return `border-transparent bg-navy-900 text-on-dark 
+              hover:bg-accent-tag hover:text-fg
+              focus:bg-accent-tag focus:text-fg
+              active:bg-accent focus:text-fg`
     default:
       return active
         ? 'border-accent/70 bg-accent/10 text-accent-fg'
@@ -62,6 +72,7 @@ export const Button = ({
   s = 'normal',
   href,
   className,
+  ref,
   ...props
 }: ButtonProps) => {
   const classes = cn(
@@ -87,7 +98,13 @@ export const Button = ({
   }
 
   return (
-    <button type="button" data-module={module} className={classes} {...props}>
+    <button
+      ref={ref}
+      type="button"
+      data-module={module}
+      className={classes}
+      {...props}
+    >
       {children}
     </button>
   )

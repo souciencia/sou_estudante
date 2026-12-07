@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { Button } from '@/components/ui/button/button'
 import type { Module } from '@/lib/module'
 import { API_CONFIG } from '@/services/api'
 import type { Sugestao } from '@/services/api/types'
@@ -222,18 +223,16 @@ export function SearchAutocomplete({
       </div>
 
       {submitLabel && (
-        <button
+        <Button
+          v="dark"
           type="button"
           onClick={submitCurrentValue}
           className={cn(
-            'absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-navy-900 px-5 py-2.5',
-            'font-sans text-xs font-semibold text-on-dark',
-            'transition-colors duration-200 hover:bg-navy-950',
-            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-deep',
+            'absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full px-5 py-2.5 text-xs tracking-normal',
           )}
         >
           {submitLabel}
-        </button>
+        </Button>
       )}
 
       {isOpen && (

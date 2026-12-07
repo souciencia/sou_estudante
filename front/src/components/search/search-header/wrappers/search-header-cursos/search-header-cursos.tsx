@@ -4,23 +4,12 @@ import { useSearchParams } from 'next/navigation'
 import type { SearchBarSelection } from '@/components/search/search-bar'
 import { SearchBarCursos } from '@/components/search/search-bar/wrappers/search-bar-cursos/search-bar-cursos'
 import type { Module } from '@/lib/module'
-import type { MunicipiosMap } from '@/services/api/types'
+import { municipioNome } from '@/lib/municipio'
 import { useMunicipios } from '@/services/api/use-municipios'
 import { useSearchCursos } from '@/services/api/use-search-cursos'
 
 interface SearchHeaderCursosProps {
   module?: Module
-}
-
-function municipioNameByCode(
-  municipios: MunicipiosMap,
-  codigo: string,
-): string | undefined {
-  for (const lista of Object.values(municipios)) {
-    const encontrado = lista.find((item) => item.codigo === codigo)
-    if (encontrado) return encontrado.nome
-  }
-  return undefined
 }
 
 export function SearchHeaderCursos({ module }: SearchHeaderCursosProps) {
@@ -37,7 +26,7 @@ export function SearchHeaderCursos({ module }: SearchHeaderCursosProps) {
   if (municipio)
     defaultSelection.municipio = {
       codigo: municipio,
-      nome: municipioNameByCode(municipios, municipio) ?? municipio,
+      nome: municipioNome(municipios, municipio) ?? municipio,
     }
 
   const handleSubmit = (selection: SearchBarSelection) => {

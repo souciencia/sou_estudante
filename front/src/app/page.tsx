@@ -91,6 +91,9 @@ export default function Home() {
           <div className="mb-2.5 text-center text-xs font-bold uppercase tracking-[0.9px] text-fg-muted">
             Por onde você quer começar?
           </div>
+          <p className="mx-auto mb-7.5 max-w-130 text-center text-lg leading-[1.6] text-fg-muted">
+            Preencha um ou mais dos três campos na barra de pesquisa
+          </p>
 
           <CourseSearchEntry className="z-50" />
         </div>

@@ -112,6 +112,14 @@ export function SearchBarField({
     }
   }, [])
 
+  // Mantém o texto exibido em sincronia quando a seleção muda externamente
+  // (ex.: o nome do município resolve após o carregamento de `/municipios`).
+  useEffect(() => {
+    if (selected) {
+      setValue(selected.sigla ?? selected.nome)
+    }
+  }, [selected])
+
   const commitSelection = (item: SearchBarItem) => {
     // Marca a seleção para que o blur gerado pelo focusNext (avanço de campo)
     // não re-comite o rascunho digitado por cima da sugestão escolhida.
@@ -247,7 +255,7 @@ export function SearchBarField({
     >
       <div
         className={cn(
-          'flex items-center gap-2 rounded-control border border-border-primary bg-surface-lv2 px-3 py-2.5',
+          'flex items-center gap-2 rounded-control border border-accent-deep/20 bg-surface-lv2 px-3 py-2.5',
           'sm:border-0 sm:bg-transparent sm:px-0 sm:py-0',
           'transition-colors',
         )}
@@ -286,7 +294,7 @@ export function SearchBarField({
           onBlur={handleBlur}
           onKeyDown={handleKeyDown}
           className={cn(
-            'w-full min-w-0 bg-transparent font-sans text-sm text-fg placeholder:text-fg-muted focus:outline-none',
+            'w-full min-w-0 bg-transparent font-sans text-sm text-fg placeholder:text-gray-400 focus:outline-none',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-deep',
             selected && 'cursor-default',
           )}
