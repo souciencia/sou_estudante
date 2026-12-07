@@ -192,6 +192,18 @@ func TestBuscarCursosRejeitaQueryVazia(t *testing.T) {
 	}
 }
 
+func TestBuscarCursosAceitaQueryVaziaComFiltros(t *testing.T) {
+	mockRepo := &MockRepository{ReturnResult: &SearchResult{}}
+	service := NewService(mockRepo)
+
+	if _, err := service.BuscarCursos(context.Background(), "", SearchFilterParams{IES: []string{"Unifesp"}}, 1, 10); err != nil {
+		t.Fatalf("esperado aceitar query vazia com filtros, obtido %v", err)
+	}
+	if len(mockRepo.CapturedFilters.IES) != 1 || mockRepo.CapturedFilters.IES[0] != "Unifesp" {
+		t.Errorf("esperado filtro IES repassado ao repositório, obtido %v", mockRepo.CapturedFilters.IES)
+	}
+}
+
 func TestBuscarCursoPorIDPropagaNaoEncontrado(t *testing.T) {
 	mockRepo := &MockRepository{ReturnGetErr: ErrNotFound}
 	service := NewService(mockRepo)

@@ -104,6 +104,30 @@ func TestHandlerRejeitaQueryVazia(t *testing.T) {
 	}
 }
 
+func TestHandlerAceitaBuscaSemQueryComFiltro(t *testing.T) {
+	mockService := &MockService{
+		ReturnResponse: &CursoListResponse{
+			Total:   0,
+			Page:    1,
+			Limit:   20,
+			Results: []Curso{},
+			Links:   PaginationLinks{Self: "/cursos?ies=Unifesp"},
+		},
+	}
+	handler := &Handler{Service: mockService}
+
+	req := httptest.NewRequest(http.MethodGet, "/cursos?ies=Unifesp", nil)
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("esperado 200 com filtro ies, recebido %d", rec.Code)
+	}
+	if len(mockService.CapturedFilters.IES) != 1 || mockService.CapturedFilters.IES[0] != "Unifesp" {
+		t.Errorf("filtro IES não extraído: %v", mockService.CapturedFilters.IES)
+	}
+}
+
 func TestParseExactParam(t *testing.T) {
 	cases := map[string]bool{
 		"":      true,

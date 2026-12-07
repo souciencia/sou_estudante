@@ -215,6 +215,26 @@ func TestSearchExactMantemMultiMatchQuandoNomeNaoExiste(t *testing.T) {
 	}
 }
 
+func TestSearchComQueryVaziaUsaMatchAll(t *testing.T) {
+	var body map[string]any
+	client := testutil.NewESClient(t, func(w http.ResponseWriter, r *http.Request) {
+		raw, _ := io.ReadAll(r.Body)
+		body = testutil.DecodeJSONObject(t, string(raw))
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"hits":{"total":{"value":3},"hits":[]}}`))
+	})
+
+	repo := NewElasticsearchRepository(client, "cursos")
+	if _, err := repo.Search(context.Background(), "", SearchFilterParams{IES: []string{"Unifesp"}}, 1, 10); err != nil {
+		t.Fatalf("erro inesperado: %v", err)
+	}
+
+	must := mustQuery(t, body)
+	if _, ok := must["match_all"].(map[string]any); !ok {
+		t.Errorf("esperado match_all para query vazia, obtido %v", must)
+	}
+}
+
 func TestSearchSemExactNaoFazProbe(t *testing.T) {
 	var bodies []map[string]any
 	client := testutil.NewESClient(t, func(w http.ResponseWriter, r *http.Request) {

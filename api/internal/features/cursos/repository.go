@@ -392,18 +392,23 @@ func (r *ElasticsearchRepository) Search(
 	filters SearchFilterParams,
 	page, limit int,
 ) (*SearchResult, error) {
-	mustQuery := buildTextQuery(query)
+	var mustQuery map[string]any
+	if strings.TrimSpace(query) == "" {
+		mustQuery = map[string]any{"match_all": map[string]any{}}
+	} else {
+		mustQuery = buildTextQuery(query)
 
-	if filters.Exact {
-		exactName := strings.TrimSpace(query)
+		if filters.Exact {
+			exactName := strings.TrimSpace(query)
 
-		hasExactName, err := r.hasExactCourseName(ctx, exactName)
-		if err != nil {
-			return nil, err
-		}
+			hasExactName, err := r.hasExactCourseName(ctx, exactName)
+			if err != nil {
+				return nil, err
+			}
 
-		if hasExactName {
-			mustQuery = buildExactNameQuery(exactName)
+			if hasExactName {
+				mustQuery = buildExactNameQuery(exactName)
+			}
 		}
 	}
 

@@ -159,7 +159,10 @@ export function useSearch<TItem, TAgg>(
     return filters
   }, [searchParams])
 
-  const enabled = query.length >= minChars
+  // Dispara a busca quando há termo suficiente OU quando há filtros (ex.:
+  // buscar os cursos de uma instituição/município sem digitar um termo em `q`).
+  const enabled =
+    query.length >= minChars || Object.keys(activeFilters).length > 0
 
   // O React Query não hidrata a busca no SSR: o servidor renderiza sem dados,
   // enquanto o cliente pode já ter o cache do queryClient populado. Esse guard

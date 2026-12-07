@@ -37,8 +37,8 @@ func (s *ServiceImpl) BuscarCursos(
 	page, limit int,
 ) (*CursoListResponse, error) {
 	query = strings.TrimSpace(query)
-	if query == "" {
-		return nil, fmt.Errorf("%w: query não pode ser vazio", apperr.ErrInvalidInput)
+	if query == "" && !filters.hasFilters() {
+		return nil, fmt.Errorf("%w: query não pode ser vazio sem filtros", apperr.ErrInvalidInput)
 	}
 	if !validSort(filters.Sort) {
 		return nil, fmt.Errorf("%w: sort inválido %q (use enade, desistencia, az ou relevancia)", apperr.ErrInvalidInput, filters.Sort)
