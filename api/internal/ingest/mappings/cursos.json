@@ -81,7 +81,12 @@
           "no_uf": { "type": "keyword" },
           "sg_uf": { "type": "keyword" },
           "co_municipio": { "type": "keyword" },
-          "no_municipio": { "type": "keyword" },
+          "no_municipio": {
+            "type": "keyword",
+            "fields": {
+              "autocomplete": { "type": "text", "analyzer": "brazilian_search" }
+            }
+          },
           "in_capital": { "type": "boolean" }
         }
       },

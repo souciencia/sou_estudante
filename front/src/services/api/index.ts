@@ -5,6 +5,7 @@
  * import { cursoService, API_CONFIG, apiClient } from '@/services/api';
  */
 
+export { buscaService } from './busca.service'
 export { apiClient } from './client'
 export { API_CONFIG } from './config'
 export { cursoService } from './curso.service'
@@ -23,5 +24,9 @@ export {
 export { useSearchCursos } from './use-search-cursos'
 export { useSearchIes } from './use-search-ies'
 export { useSugestoes } from './use-sugestoes'
+export {
+  type UseSugestoesBuscaReturn,
+  useSugestoesBusca,
+} from './use-sugestoes-busca'
 export { useSugestoesCursos } from './use-sugestoes-cursos'
 export { useSugestoesIes } from './use-sugestoes-ies'

@@ -8,6 +8,7 @@ import (
 // SearchFilterParams contém parâmetros opcionais de filtragem e ordenação
 type SearchFilterParams struct {
 	UF         []string
+	IES        []string
 	Municipio  []string
 	Turno      []string
 	Grau       []string
@@ -17,6 +18,15 @@ type SearchFilterParams struct {
 	Ingresso   []string
 	Sort       string
 	Exact      bool
+}
+
+// hasFilters informa se há ao menos um filtro de busca ativo (sem contar
+// ordenação e exatidão). Permite a busca sem `q` quando há filtros (ex.: listar
+// os cursos de uma instituição), mas não listar tudo sem critério algum.
+func (f SearchFilterParams) hasFilters() bool {
+	return len(f.UF) > 0 || len(f.IES) > 0 || len(f.Municipio) > 0 ||
+		len(f.Turno) > 0 || len(f.Grau) > 0 || len(f.Categoria) > 0 ||
+		len(f.Modalidade) > 0 || len(f.Enade) > 0 || len(f.Ingresso) > 0
 }
 
 // AggregationBucket representa um item de contagem de uma agregação.

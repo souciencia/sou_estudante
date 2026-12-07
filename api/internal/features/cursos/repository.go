@@ -190,7 +190,7 @@ func turnoShouldClauses(turno string) []map[string]any {
 
 // facetOrder define a ordem estável das cláusulas de filtro (e a base das
 // agregações facetadas).
-var facetOrder = []string{"uf", "municipio", "grau", "modalidade", "categoria", "enade", "ingresso", "turno"}
+var facetOrder = []string{"uf", "municipio", "ies", "grau", "modalidade", "categoria", "enade", "ingresso", "turno"}
 
 // clausesByFacet monta a cláusula de filtro de cada faceta ativa. Os campos já
 // são keyword no índice, portanto não levam o sufixo ".keyword" (que resultaria
@@ -204,6 +204,10 @@ func clausesByFacet(filters SearchFilterParams) map[string]map[string]any {
 
 	if len(filters.Municipio) > 0 {
 		clauses["municipio"] = elasticsearch.TermsFilter("localizacao.co_municipio", filters.Municipio)
+	}
+
+	if len(filters.IES) > 0 {
+		clauses["ies"] = elasticsearch.TermsFilter("instituicao.no_ies.exato", filters.IES)
 	}
 
 	if len(filters.Grau) > 0 {
@@ -388,18 +392,23 @@ func (r *ElasticsearchRepository) Search(
 	filters SearchFilterParams,
 	page, limit int,
 ) (*SearchResult, error) {
-	mustQuery := buildTextQuery(query)
+	var mustQuery map[string]any
+	if strings.TrimSpace(query) == "" {
+		mustQuery = map[string]any{"match_all": map[string]any{}}
+	} else {
+		mustQuery = buildTextQuery(query)
 
-	if filters.Exact {
-		exactName := strings.TrimSpace(query)
+		if filters.Exact {
+			exactName := strings.TrimSpace(query)
 
-		hasExactName, err := r.hasExactCourseName(ctx, exactName)
-		if err != nil {
-			return nil, err
-		}
+			hasExactName, err := r.hasExactCourseName(ctx, exactName)
+			if err != nil {
+				return nil, err
+			}
 
-		if hasExactName {
-			mustQuery = buildExactNameQuery(exactName)
+			if hasExactName {
+				mustQuery = buildExactNameQuery(exactName)
+			}
 		}
 	}
 

@@ -38,7 +38,14 @@ export const cursoService = {
       },
     }
 
-    if (!query || query.trim().length < API_CONFIG.SEARCH_MIN_CHARS) {
+    const hasFilters = filters
+      ? Object.values(filters).some((value) => value !== null && value !== '')
+      : false
+
+    if (
+      (!query || query.trim().length < API_CONFIG.SEARCH_MIN_CHARS) &&
+      !hasFilters
+    ) {
       return { success: true, data: emptyResponse }
     }
 

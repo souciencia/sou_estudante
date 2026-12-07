@@ -28,7 +28,7 @@ export function BaseComponents() {
       title="Componentes base"
       description="Matriz de estados de cada primitivo de ui/. Hover é coberto pelas classes CSS (não dá para fixar aqui); os estados determinísticos (default, active, disabled, loading, erro, tamanhos, variantes) ficam lado a lado."
     >
-      <SubSection title="Button · v (chip | solid | outline | light)">
+      <SubSection title="Button · v (chip | solid | outline | light | dark)">
         <States>
           {BUTTON_VARIANTS.map((v) => (
             <State key={v} label={v}>
@@ -323,7 +323,7 @@ export function BaseComponents() {
   )
 }
 
-const BUTTON_VARIANTS = ['chip', 'solid', 'outline', 'light'] as const
+const BUTTON_VARIANTS = ['chip', 'solid', 'outline', 'light', 'dark'] as const
 
 function DialogDemo() {
   const [open, setOpen] = useState(false)

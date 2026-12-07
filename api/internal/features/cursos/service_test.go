@@ -54,6 +54,7 @@ func TestBuscarCursosComFiltrosCumulativos(t *testing.T) {
 
 	filters := SearchFilterParams{
 		UF:         []string{"SP", "RJ"},
+		IES:        []string{"Unifesp", "USP"},
 		Turno:      []string{"Noturno", "Diurno"},
 		Grau:       []string{"Bacharelado"},
 		Categoria:  []string{"Pública Federal"},
@@ -84,6 +85,7 @@ func TestBuscarCursosComFiltrosCumulativos(t *testing.T) {
 	want := map[string]string{
 		"q":          "engenharia",
 		"uf":         "SP,RJ",
+		"ies":        "Unifesp,USP",
 		"turno":      "Noturno,Diurno",
 		"grau":       "Bacharelado",
 		"categoria":  "Pública Federal",
@@ -187,6 +189,18 @@ func TestBuscarCursosRejeitaQueryVazia(t *testing.T) {
 
 	if _, err := service.BuscarCursos(context.Background(), "   ", SearchFilterParams{}, 1, 20); !errors.Is(err, apperr.ErrInvalidInput) {
 		t.Fatalf("esperado ErrInvalidInput, recebido %v", err)
+	}
+}
+
+func TestBuscarCursosAceitaQueryVaziaComFiltros(t *testing.T) {
+	mockRepo := &MockRepository{ReturnResult: &SearchResult{}}
+	service := NewService(mockRepo)
+
+	if _, err := service.BuscarCursos(context.Background(), "", SearchFilterParams{IES: []string{"Unifesp"}}, 1, 10); err != nil {
+		t.Fatalf("esperado aceitar query vazia com filtros, obtido %v", err)
+	}
+	if len(mockRepo.CapturedFilters.IES) != 1 || mockRepo.CapturedFilters.IES[0] != "Unifesp" {
+		t.Errorf("esperado filtro IES repassado ao repositório, obtido %v", mockRepo.CapturedFilters.IES)
 	}
 }
 

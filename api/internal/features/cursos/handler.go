@@ -30,18 +30,14 @@ func parseExactParam(raw string) bool {
 }
 
 // ServeHTTP implementa http.Handler
-// GET /cursos?q={termo}&page={page}&limit={limit}&uf={uf}&turno={turno}&grau={grau}&categoria={categoria}&modalidade={modalidade}&enade={enade}&ingresso={ingresso}&sort={sort}
+// GET /cursos?q={termo}&page={page}&limit={limit}&uf={uf}&ies={ies}&municipio={municipio}&turno={turno}&grau={grau}&categoria={categoria}&modalidade={modalidade}&enade={enade}&ingresso={ingresso}&sort={sort}
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	query := strings.TrimSpace(r.URL.Query().Get("q"))
-	if query == "" {
-		httpx.WriteError(w, http.StatusBadRequest, "Parâmetro 'q' é obrigatório")
-		return
-	}
-
 	page, limit := httpx.ParsePagination(r.URL.Query())
 
 	filters := SearchFilterParams{
 		UF:         httpx.SplitCSV(r.URL.Query()["uf"]),
+		IES:        httpx.SplitCSV(r.URL.Query()["ies"]),
 		Municipio:  httpx.SplitCSV(r.URL.Query()["municipio"]),
 		Turno:      httpx.SplitCSV(r.URL.Query()["turno"]),
 		Grau:       httpx.SplitCSV(r.URL.Query()["grau"]),
@@ -51,6 +47,11 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		Ingresso:   httpx.SplitCSV(r.URL.Query()["ingresso"]),
 		Sort:       r.URL.Query().Get("sort"),
 		Exact:      parseExactParam(r.URL.Query().Get("exact")),
+	}
+
+	if query == "" && !filters.hasFilters() {
+		httpx.WriteError(w, http.StatusBadRequest, "Parâmetro 'q' é obrigatório")
+		return
 	}
 
 	ctx, cancel := context.WithTimeout(r.Context(), httpx.RequestTimeout)

@@ -30,10 +30,10 @@ Tudo é orquestrado por `docker-compose.yml` (desenvolvimento) e `docker-compose
 
 ### Dados
 
-Os arquivos de dados **não estão no repositório** (a pasta `_data/` é ignorada pelo Git). Peça-os à equipe de dados e coloque em `_data/`:
+Os arquivos de dados **não estão no repositório** (a pasta `data/` é ignorada pelo Git). Peça-os à equipe de dados e coloque em `data/`:
 
-- `_data/dados_cursos.json`
-- `_data/dados_ies.json`
+- `data/dados_cursos.json`
+- `data/dados_ies.json`
 
 Sem eles o `setup-dev.sh` apenas avisa e pula a ingestão: a API sobe, mas sem dados.
 

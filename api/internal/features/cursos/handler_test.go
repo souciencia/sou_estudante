@@ -57,7 +57,7 @@ func TestHandlerExtraiFiltrosCumulativos(t *testing.T) {
 
 	handler := &Handler{Service: mockService}
 
-	req := httptest.NewRequest(http.MethodGet, "/cursos?q=medicina&uf=SP,RJ&municipio=3550308,3304557&turno=Noturno,Diurno&grau=Bacharelado&ingresso=sisu&sort=enade", nil)
+	req := httptest.NewRequest(http.MethodGet, "/cursos?q=medicina&uf=SP,RJ&municipio=3550308,3304557&ies=Unifesp,USP&turno=Noturno,Diurno&grau=Bacharelado&ingresso=sisu&sort=enade", nil)
 	rec := httptest.NewRecorder()
 
 	handler.ServeHTTP(rec, req)
@@ -68,6 +68,9 @@ func TestHandlerExtraiFiltrosCumulativos(t *testing.T) {
 
 	if mockService.CapturedQuery != "medicina" {
 		t.Errorf("esperado query 'medicina', recebido '%s'", mockService.CapturedQuery)
+	}
+	if len(mockService.CapturedFilters.IES) != 2 || mockService.CapturedFilters.IES[0] != "Unifesp" || mockService.CapturedFilters.IES[1] != "USP" {
+		t.Errorf("esperado IES ['Unifesp', 'USP'], recebido '%v'", mockService.CapturedFilters.IES)
 	}
 	if len(mockService.CapturedFilters.UF) != 2 || mockService.CapturedFilters.UF[0] != "SP" || mockService.CapturedFilters.UF[1] != "RJ" {
 		t.Errorf("esperado UF ['SP', 'RJ'], recebido '%v'", mockService.CapturedFilters.UF)
@@ -98,6 +101,30 @@ func TestHandlerRejeitaQueryVazia(t *testing.T) {
 
 	if rec.Code != http.StatusBadRequest {
 		t.Fatalf("esperado 400 sem q, recebido %d", rec.Code)
+	}
+}
+
+func TestHandlerAceitaBuscaSemQueryComFiltro(t *testing.T) {
+	mockService := &MockService{
+		ReturnResponse: &CursoListResponse{
+			Total:   0,
+			Page:    1,
+			Limit:   20,
+			Results: []Curso{},
+			Links:   PaginationLinks{Self: "/cursos?ies=Unifesp"},
+		},
+	}
+	handler := &Handler{Service: mockService}
+
+	req := httptest.NewRequest(http.MethodGet, "/cursos?ies=Unifesp", nil)
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("esperado 200 com filtro ies, recebido %d", rec.Code)
+	}
+	if len(mockService.CapturedFilters.IES) != 1 || mockService.CapturedFilters.IES[0] != "Unifesp" {
+		t.Errorf("filtro IES não extraído: %v", mockService.CapturedFilters.IES)
 	}
 }
 

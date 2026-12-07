@@ -70,7 +70,7 @@ services:
       - IES_DICT_INDEX_NAME=${IES_DICT_INDEX_NAME}
       - MUNICIPIOS_INDEX_NAME=${MUNICIPIOS_INDEX_NAME}
     volumes:
-      - ./_data:/data:ro
+      - ./data:/data:ro,z
     networks:
       - data_net
     depends_on:

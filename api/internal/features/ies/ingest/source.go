@@ -2,7 +2,7 @@ package ingest
 
 // SourceRecord representa um registro do arquivo JSON de origem das IES, antes
 // de ser mapeado no documento indexado. Os campos seguem o formato achatado da
-// fonte (prefixo "ies_"), descrito em _data/dicionario_ies.csv.
+// fonte (prefixo "ies_"), descrito em data/dicionario_ies.csv.
 type SourceRecord struct {
 	NuAnoCenso *int   `json:"nu_ano_censo"`
 	IESCoIES   *int   `json:"ies_co_ies"`

@@ -37,8 +37,8 @@ func (s *ServiceImpl) BuscarCursos(
 	page, limit int,
 ) (*CursoListResponse, error) {
 	query = strings.TrimSpace(query)
-	if query == "" {
-		return nil, fmt.Errorf("%w: query não pode ser vazio", apperr.ErrInvalidInput)
+	if query == "" && !filters.hasFilters() {
+		return nil, fmt.Errorf("%w: query não pode ser vazio sem filtros", apperr.ErrInvalidInput)
 	}
 	if !validSort(filters.Sort) {
 		return nil, fmt.Errorf("%w: sort inválido %q (use enade, desistencia, az ou relevancia)", apperr.ErrInvalidInput, filters.Sort)
@@ -97,6 +97,7 @@ func cursosFilterValues(query string, filters SearchFilterParams) url.Values {
 	values := url.Values{}
 	values.Set("q", query)
 	httpx.SetCSV(values, "uf", filters.UF)
+	httpx.SetCSV(values, "ies", filters.IES)
 	httpx.SetCSV(values, "municipio", filters.Municipio)
 	httpx.SetCSV(values, "turno", filters.Turno)
 	httpx.SetCSV(values, "grau", filters.Grau)

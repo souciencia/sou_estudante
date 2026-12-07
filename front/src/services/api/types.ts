@@ -22,6 +22,28 @@ export interface SugestoesResponse {
   results: Sugestao[]
 }
 
+// Subcampo da barra de busca facetada (autocomplete `/busca/sugestoes`).
+export type TipoBusca = 'curso' | 'ies' | 'municipio'
+
+// Filtros cruzados enviados ao autocomplete facetado.
+export interface BuscaFiltros {
+  curso?: string
+  ies?: string
+  municipio?: string
+}
+
+// Sugestão do autocomplete facetado (nome + código IBGE opcional + contagem).
+export interface BuscaSugestao {
+  nome: string
+  sigla?: string
+  codigo?: string
+  count: number
+}
+
+export interface BuscaSugestoesResponse {
+  results: BuscaSugestao[]
+}
+
 /**
  * Município (código IBGE + nome), item do filtro de município por estado.
  */

@@ -34,4 +34,10 @@ describe('SearchGate', () => {
     renderGate('q=ab', 3)
     expect(screen.getByText('sem busca')).toBeInTheDocument()
   })
+
+  it('mostra o conteúdo quando há filtros mesmo sem q', () => {
+    renderGate('ies=Unifesp')
+    expect(screen.getByText('resultados')).toBeInTheDocument()
+    expect(screen.queryByText('sem busca')).not.toBeInTheDocument()
+  })
 })
