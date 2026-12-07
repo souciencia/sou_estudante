@@ -26,7 +26,7 @@
 
 @theme {
   /* Cores · Acentos por módulo */
-  --color-m1-accent: oklch(93.6% 0.225 121.24); 
+  --color-m1-accent: oklch(93.6% 0.225 121.24);
   --color-m2-accent: oklch(84.4% 0.145 209.29);
   --color-m3-accent: oklch(72.9% 0.205 347.95);
   --color-m4-accent: oklch(65.7% 0.221 302.89);
