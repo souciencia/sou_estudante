@@ -89,7 +89,7 @@ export function SearchBarCursos({
       <SearchBar.Field
         id="curso"
         label="curso"
-        placeholder="Ex.: Terapia Ocupacional"
+        placeholder="Ex.: Medicina"
         listLabel="Sugestões de cursos"
         allowFreeText
         formatCount={formatInstituicoes}
