@@ -80,7 +80,7 @@ export default function EquipePage() {
             As pessoas que constroem o SoU_Estudante no SoU_Ciência (Unifesp).
           </p>
         </header>
-        <hr className='border-2 border-accent/50 my-2'/>
+        <hr className="border-2 border-accent/50 my-2"/>
 
         <div className="mt-8 flex flex-col gap-10">
           <section>
