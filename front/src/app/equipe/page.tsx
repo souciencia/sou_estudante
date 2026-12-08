@@ -16,6 +16,10 @@ const COORDENADORIA: MembroEquipe[] = [
     src: 'https://souciencia.unifesp.br/images/equipe/MariaAngelicaM.png',
   },
   {
+    name: 'Prof. Dr. Carlos Eduardo Bielschowsky',
+    src: 'https://souciencia.unifesp.br/images/equipe/CarlosB.png',
+  },
+  {
     name: 'Profa. Dra. Daniela Leal Musa',
     src: 'https://souciencia.unifesp.br/images/DanielaMusa_-_Daniela_Leal_Musa.jpg',
   },
@@ -76,6 +80,7 @@ export default function EquipePage() {
             As pessoas que constroem o SoU_Estudante no SoU_Ciência (Unifesp).
           </p>
         </header>
+        <hr className='border-2 border-accent/50 my-2'/>
 
         <div className="mt-8 flex flex-col gap-10">
           <section>
