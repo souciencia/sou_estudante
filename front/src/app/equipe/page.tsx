@@ -84,7 +84,7 @@ export default function EquipePage() {
 
         <div className="mt-8 flex flex-col gap-10">
           <section>
-            <h2 className={H2}>Coordenadoria</h2>
+            <h2 className={H2}>Coordenação</h2>
             <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {COORDENADORIA.map((membro) => (
                 <EquipeProfile
