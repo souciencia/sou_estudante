@@ -62,8 +62,14 @@ export function SearchBarField({
   allowFreeText = false,
   debounceMs = API_CONFIG.SEARCH_DEBOUNCE_MS,
 }: SearchBarFieldProps) {
-  const { selection, select, clear, registerInput, focusNext } =
-    useSearchBarContext('SearchBar.Field')
+  const {
+    selection,
+    select,
+    clear,
+    registerInput,
+    focusNext,
+    advanceOrSubmit,
+  } = useSearchBarContext('SearchBar.Field')
 
   const selected = selection[id]
 
@@ -192,6 +198,30 @@ export function SearchBarField({
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      if (selected) {
+        event.preventDefault()
+        advanceOrSubmit(id)
+        return
+      }
+
+      if (isOpen && activeIndex >= 0 && sugestoes[activeIndex]) {
+        event.preventDefault()
+        selectOption(sugestoes[activeIndex])
+        return
+      }
+
+      if (allowFreeText && value.trim() !== '') {
+        event.preventDefault()
+        commitSelection({ nome: value.trim() })
+        return
+      }
+
+      event.preventDefault()
+      advanceOrSubmit(id)
+      return
+    }
+
     if (selected) {
       if (event.key === 'Backspace' || event.key === 'Delete') {
         event.preventDefault()
@@ -201,12 +231,6 @@ export function SearchBarField({
     }
 
     if (!isOpen) {
-      if (event.key === 'Enter') {
-        event.preventDefault()
-        if (allowFreeText && value.trim() !== '') {
-          commitSelection({ nome: value.trim() })
-        }
-      }
       return
     }
 
@@ -220,14 +244,6 @@ export function SearchBarField({
         setActiveIndex((current) =>
           current <= 0 ? sugestoes.length - 1 : current - 1,
         )
-        break
-      case 'Enter':
-        event.preventDefault()
-        if (activeIndex >= 0 && sugestoes[activeIndex]) {
-          selectOption(sugestoes[activeIndex])
-        } else if (allowFreeText && value.trim() !== '') {
-          commitSelection({ nome: value.trim() })
-        }
         break
       case 'Escape':
         event.preventDefault()

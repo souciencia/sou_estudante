@@ -21,6 +21,8 @@ interface LayoutSearchPageProps {
   results?: ReactNode
   /** Entrada de busca exibida entre o cabeçalho e o aviso (ex.: redireciona para outra busca). */
   searchEntry?: ReactNode
+  /** Ajuda sempre visível, exibida logo abaixo da barra de busca. */
+  help?: ReactNode
   /** Aviso exibido abaixo do cabeçalho enquanto nenhuma busca foi realizada. */
   notice?: ReactNode
   /** Mínimo de caracteres em `q` para considerar que houve busca. */
@@ -39,6 +41,7 @@ export function LayoutSearchPage({
   resultsSummary,
   results,
   searchEntry,
+  help,
   notice,
   minQueryLength,
   emptyPrompt,
@@ -97,6 +100,8 @@ export function LayoutSearchPage({
             </Suspense>
           </>
         )}
+
+        {help && <div className="mt-3">{help}</div>}
 
         {notice && (
           <Suspense fallback={<div className="mb-6 mt-6">{notice}</div>}>

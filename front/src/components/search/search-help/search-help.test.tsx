@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { SearchHelp } from './search-help'
+import { SEARCH_HELP_HOME_CONTENT } from './search-help-content'
 
 describe('SearchHelp', () => {
   it('renderiza o botão com o rótulo de ajuda', () => {
@@ -9,7 +10,7 @@ describe('SearchHelp', () => {
 
     expect(
       screen.getByRole('button', {
-        name: 'Entenda como pesquisar no SoU_Estudante',
+        name: 'Como Pesquisar',
       }),
     ).toBeInTheDocument()
   })
@@ -20,13 +21,13 @@ describe('SearchHelp', () => {
 
     await user.click(
       screen.getByRole('button', {
-        name: 'Entenda como pesquisar no SoU_Estudante',
+        name: 'Como Pesquisar',
       }),
     )
 
     expect(
       screen.getByRole('dialog', {
-        name: 'Entenda como pesquisar no SoU_Estudante',
+        name: 'Como Pesquisar',
       }),
     ).toBeInTheDocument()
     expect(
@@ -40,7 +41,7 @@ describe('SearchHelp', () => {
 
     await user.click(
       screen.getByRole('button', {
-        name: 'Entenda como pesquisar no SoU_Estudante',
+        name: 'Como Pesquisar',
       }),
     )
 
@@ -59,7 +60,7 @@ describe('SearchHelp', () => {
 
     await user.click(
       screen.getByRole('button', {
-        name: 'Entenda como pesquisar no SoU_Estudante',
+        name: 'Como Pesquisar',
       }),
     )
 
@@ -95,7 +96,7 @@ describe('SearchHelp', () => {
 
     await user.click(
       screen.getByRole('button', {
-        name: 'Entenda como pesquisar no SoU_Estudante',
+        name: 'Como Pesquisar',
       }),
     )
     await user.click(screen.getByRole('button', { name: 'Fechar ajuda' }))
@@ -103,7 +104,7 @@ describe('SearchHelp', () => {
     expect(
       screen.getByRole('dialog', {
         hidden: true,
-        name: 'Entenda como pesquisar no SoU_Estudante',
+        name: 'Como Pesquisar',
       }),
     ).toHaveAttribute('inert', '')
   })
@@ -112,5 +113,21 @@ describe('SearchHelp', () => {
     const { container } = render(<SearchHelp module="2" />)
 
     expect(container.firstChild).toHaveAttribute('data-module', '2')
+  })
+
+  it('exibe o conteúdo específico da barra de pesquisa da home', async () => {
+    const user = userEvent.setup()
+    render(<SearchHelp sections={SEARCH_HELP_HOME_CONTENT} />)
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Como Pesquisar',
+      }),
+    )
+
+    expect(
+      screen.getByText('Como pesquisar na barra de pesquisa'),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/Preencha um ou mais campos/i)).toBeInTheDocument()
   })
 })

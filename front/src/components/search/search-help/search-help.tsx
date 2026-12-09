@@ -11,20 +11,27 @@ import { cn } from '@/utils/cn'
 import {
   type HelpBlock,
   type HelpItem,
+  type HelpSection,
   SEARCH_HELP_CONTENT,
 } from './search-help-content'
 
 interface SearchHelpProps {
   module?: Module
   className?: string
+  /** Conteúdo do diálogo; por padrão usa `SEARCH_HELP_CONTENT`. */
+  sections?: HelpSection[]
 }
 
 /**
- * Botão "Entenda como pesquisar" com diálogo explicativo, exibido abaixo dos
- * filtros. O conteúdo vem de `search-help-content.ts` e cobre como pesquisar,
- * como comparar e como interpretar os dados do painel.
+ * Botão "Como Pesquisar" com diálogo explicativo, exibido abaixo dos filtros.
+ * O conteúdo vem de `search-help-content.ts` e cobre como pesquisar, como
+ * comparar e como interpretar os dados do painel.
  */
-export function SearchHelp({ module, className }: SearchHelpProps) {
+export function SearchHelp({
+  module,
+  className,
+  sections = SEARCH_HELP_CONTENT,
+}: SearchHelpProps) {
   const [open, setOpen] = useState(false)
   const titleId = useId()
   const dialogId = useId()
@@ -40,7 +47,7 @@ export function SearchHelp({ module, className }: SearchHelpProps) {
         onClick={() => setOpen(true)}
       >
         <CircleHelp className="size-4" aria-hidden="true" />
-        Entenda como pesquisar no SoU_Estudante
+        Como Pesquisar
       </Button>
 
       <Dialog
@@ -58,7 +65,7 @@ export function SearchHelp({ module, className }: SearchHelpProps) {
             id={titleId}
             className="font-display font-bold text-fg"
           >
-            Entenda como pesquisar no SoU_Estudante
+            Como Pesquisar
           </Typo>
           <div
             aria-hidden="true"
@@ -67,8 +74,8 @@ export function SearchHelp({ module, className }: SearchHelpProps) {
         </div>
 
         <div className="flex flex-col gap-5">
-          {SEARCH_HELP_CONTENT.map((section) => (
-            <HelpSection key={section.title} section={section} />
+          {sections.map((section) => (
+            <HelpSectionView key={section.title} section={section} />
           ))}
         </div>
       </Dialog>
@@ -76,11 +83,7 @@ export function SearchHelp({ module, className }: SearchHelpProps) {
   )
 }
 
-function HelpSection({
-  section,
-}: {
-  section: (typeof SEARCH_HELP_CONTENT)[number]
-}) {
+function HelpSectionView({ section }: { section: HelpSection }) {
   return (
     <section className="rounded-panel border border-border-primary bg-surface-lv2 p-4 sm:p-5">
       <header className="flex items-center gap-2.5 border-b border-border-primary pb-3">

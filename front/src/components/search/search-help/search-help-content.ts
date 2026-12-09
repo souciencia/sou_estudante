@@ -222,3 +222,22 @@ export const SEARCH_HELP_CONTENT: HelpSection[] = [
     ],
   },
 ]
+
+/**
+ * Conteúdo da ajuda exibida na página inicial: além das seções de busca,
+ * adiciona uma seção específica sobre a barra de pesquisa da home.
+ */
+export const SEARCH_HELP_HOME_CONTENT: HelpSection[] = [
+  {
+    title: 'Como pesquisar na barra de pesquisa',
+    intro:
+      'A barra de pesquisa da página inicial tem três campos: curso, instituição e município. Use apenas o que precisar.',
+    bullets: [
+      'Preencha um ou mais campos. Os que ficarem em branco são ignorados na busca.',
+      'Combine como quiser: só o curso, só o município, curso e instituição, ou os três juntos.',
+      'Ao digitar, sugestões aparecem abaixo do campo. Escolha uma delas ou continue digitando livremente.',
+      'Clique em "Buscar" (ou pressione Enter) para ver os resultados.',
+    ],
+  },
+  ...SEARCH_HELP_CONTENT,
+]

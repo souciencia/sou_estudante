@@ -141,6 +141,16 @@ describe('LayoutSearchPage', () => {
     expect(screen.queryByText('Buscar')).not.toBeInTheDocument()
   })
 
+  it('renders the help slot even without a search', () => {
+    mockSearchParams.value = new URLSearchParams('')
+
+    render(
+      <LayoutSearchPage searchHeader={<p>cabeçalho</p>} help={<p>ajuda</p>} />,
+    )
+
+    expect(screen.getByText('ajuda')).toBeInTheDocument()
+  })
+
   it('renders the search entry slot between the hero and the notice', () => {
     mockSearchParams.value = new URLSearchParams('')
 

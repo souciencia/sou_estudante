@@ -30,6 +30,7 @@ export interface SearchBarContextValue {
   registerInput: (id: SearchBarFieldId, el: HTMLInputElement | null) => void
   registerSubmit: (el: HTMLButtonElement | null) => void
   focusNext: (id: SearchBarFieldId) => void
+  advanceOrSubmit: (id: SearchBarFieldId) => void
 }
 
 export const SearchBarContext = createContext<SearchBarContextValue | null>(
