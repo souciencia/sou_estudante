@@ -97,7 +97,7 @@ export default function EquipePage() {
           </section>
 
           <section>
-            <h2 className={H2}>Equipe técnica</h2>
+            <h2 className={H2}>Equipe de Pesquisa e Desenvolvimento</h2>
             <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {EQUIPE_TECNICA.map((membro) => (
                 <EquipeProfile

@@ -119,6 +119,61 @@ describe('SearchBar', () => {
     expect(cursoInput).not.toHaveAttribute('readonly')
   })
 
+  it('avança o foco para o próximo subcampo com Enter mesmo vazio', () => {
+    renderBar(vi.fn())
+
+    const cursoInput = screen.getByLabelText('curso')
+    fireEvent.focus(cursoInput)
+    fireEvent.keyDown(cursoInput, { key: 'Enter' })
+
+    expect(document.activeElement).toBe(screen.getByLabelText('instituição'))
+  })
+
+  it('atravessa todos os subcampos vazios com Enter até o município', () => {
+    renderBar(vi.fn())
+
+    const cursoInput = screen.getByLabelText('curso')
+    fireEvent.focus(cursoInput)
+    fireEvent.keyDown(cursoInput, { key: 'Enter' })
+
+    const instituicaoInput = screen.getByLabelText('instituição')
+    expect(document.activeElement).toBe(instituicaoInput)
+
+    fireEvent.keyDown(instituicaoInput, { key: 'Enter' })
+
+    expect(document.activeElement).toBe(screen.getByLabelText('município'))
+  })
+
+  it('preenche o curso e atravessa instituição e município com Enter até submeter', () => {
+    const onSubmit = vi.fn()
+    renderBar(onSubmit)
+
+    const cursoInput = screen.getByLabelText('curso')
+    fireEvent.focus(cursoInput)
+    fireEvent.change(cursoInput, { target: { value: 'medicina' } })
+    fireEvent.keyDown(cursoInput, { key: 'Enter' })
+
+    const instituicaoInput = screen.getByLabelText('instituição')
+    expect(document.activeElement).toBe(instituicaoInput)
+
+    fireEvent.keyDown(instituicaoInput, { key: 'Enter' })
+    expect(document.activeElement).toBe(screen.getByLabelText('município'))
+
+    fireEvent.keyDown(screen.getByLabelText('município'), { key: 'Enter' })
+    expect(onSubmit).toHaveBeenCalledWith({ curso: { nome: 'medicina' } })
+  })
+
+  it('submete ao pressionar Enter no último subcampo vazio', () => {
+    const onSubmit = vi.fn()
+    renderBar(onSubmit)
+
+    const municipioInput = screen.getByLabelText('município')
+    fireEvent.focus(municipioInput)
+    fireEvent.keyDown(municipioInput, { key: 'Enter' })
+
+    expect(onSubmit).toHaveBeenCalledWith({})
+  })
+
   it('submete o texto livre ao clicar em Buscar', () => {
     const onSubmit = vi.fn()
     renderBar(onSubmit)

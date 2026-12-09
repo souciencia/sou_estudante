@@ -28,6 +28,7 @@ export function SearchResultItem({ curso, module, to }: SearchResultItemProps) {
   const modalidade = curso.curso?.no_modalidade_ensino || ''
   const municipio = curso.localizacao?.no_municipio || ''
   const uf = curso.localizacao?.sg_uf || ''
+  const grauAcademico = curso.curso.no_grau_academico || ''
 
   // Dados de qualidade
   const conceitoEnade = parseEnadeLevel(curso.enade?.conceito_faixa_enade)
@@ -56,6 +57,7 @@ export function SearchResultItem({ curso, module, to }: SearchResultItemProps) {
   tags.push(<TagEnade key="enade" level={conceitoEnade} />)
   if (gratuito) tags.push({ label: 'Gratuito', tone: 'destak' })
   if (temSisu) tags.push({ label: 'Com vagas no Sisu', tone: 'destak' })
+  if (grauAcademico) tags.push(grauAcademico)
   if (vagasTag) {
     tags.push({ label: vagasTag })
   }

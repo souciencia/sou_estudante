@@ -10,6 +10,8 @@ import {
 import type { ReactNode } from 'react'
 import { Hero } from '@/components/layout/hero/hero'
 import { CourseSearchEntry } from '@/components/search/course-search-entry/course-search-entry'
+import { SearchHelp } from '@/components/search/search-help/search-help'
+import { SEARCH_HELP_HOME_CONTENT } from '@/components/search/search-help/search-help-content'
 import { Card } from '@/components/ui/card'
 import { IconTile } from '@/components/ui/icon-tile/icon-tile'
 import { Route } from '@/components/ui/route/route'
@@ -96,6 +98,11 @@ export default function Home() {
           </p>
 
           <CourseSearchEntry className="z-50" />
+
+          <SearchHelp
+            sections={SEARCH_HELP_HOME_CONTENT}
+            className="mx-auto mt-3 max-w-4xl"
+          />
         </div>
         <div>
           <div className="mb-2.5 text-center text-xs font-bold uppercase tracking-[0.9px] text-fg-muted">

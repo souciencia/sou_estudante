@@ -92,6 +92,20 @@ export function SearchBarRoot({
     }
   }, [])
 
+  // Avança o foco para o próximo subcampo; no último, ativa o botão "Buscar"
+  // (submete o formulário). Usado pelo Enter para atravessar subcampos vazios.
+  const advanceOrSubmit = useCallback((id: SearchBarFieldId) => {
+    const index = FIELD_ORDER.indexOf(id)
+    const next = FIELD_ORDER.slice(index + 1).find(
+      (field) => inputRefs.current[field],
+    )
+    if (next) {
+      inputRefs.current[next]?.focus()
+    } else {
+      submitRef.current?.click()
+    }
+  }, [])
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     onSubmit(selection)
@@ -106,6 +120,7 @@ export function SearchBarRoot({
         registerInput,
         registerSubmit,
         focusNext,
+        advanceOrSubmit,
       }}
     >
       <form
