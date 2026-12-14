@@ -87,7 +87,7 @@ export default function Home() {
       <Hero />
 
       <section className="px-5 pb-8 pt-10">
-        <div className="mb-5">
+        <div className="mb-8">
           <div className="mb-2.5 text-center text-xs font-bold uppercase tracking-[0.9px] text-fg-muted">
             Por onde você quer começar?
           </div>
