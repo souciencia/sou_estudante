@@ -28,7 +28,8 @@ export const ProfileCursos = ({ curso, module = '1' }: ProfileCursosProps) => {
       .filter(Boolean)
       .join(' · ') || undefined
   const cidade = curso.localizacao?.no_municipio
-  const uf = curso.localizacao?.sg_uf === '7' ? undefined : curso.localizacao.sg_uf
+  const uf =
+    curso.localizacao?.sg_uf === '7' ? undefined : curso.localizacao.sg_uf
   const temSisu = curso.sisu?.tem_sisu ?? false
   const id = curso.sequencial
   const ingressoHref =
