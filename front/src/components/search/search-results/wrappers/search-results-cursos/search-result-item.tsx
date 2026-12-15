@@ -65,7 +65,7 @@ export function SearchResultItem({ curso, module, to }: SearchResultItemProps) {
   if (turno && turno.toLowerCase() !== modalidade.toLowerCase()) {
     tags.push(turno)
   }
-  if (localizacaoTag) {
+  if (localizacaoTag && uf !== '7') {
     tags.push({
       label: localizacaoTag,
       icon: <MapPin aria-hidden className="size-3" />,

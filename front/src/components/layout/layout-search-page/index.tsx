@@ -101,8 +101,6 @@ export function LayoutSearchPage({
           </>
         )}
 
-        {help && <div className="mt-3">{help}</div>}
-
         {notice && (
           <Suspense fallback={<div className="mb-6 mt-6">{notice}</div>}>
             <SearchGate fallback={<div className="mb-6 mt-6">{notice}</div>}>
@@ -125,44 +123,47 @@ export function LayoutSearchPage({
             {hasSearch && <Suspense fallback={null}>{activeFilters}</Suspense>}
 
             {hasResults && (
-              <div className="mt-6 space-y-6">
-                {filtersPanel && (
-                  <Suspense
-                    fallback={
-                      <Typo v="mute" s="sm">
-                        Carregando filtros...
-                      </Typo>
-                    }
-                  >
-                    {filtersPanel}
-                  </Suspense>
-                )}
+              <>
+                {help && <div className="mt-3">{help}</div>}
 
-                <div className="space-y-4">
-                  {(resultsSummary || toolbar) && (
-                    <div className="flex items-center justify-between">
-                      {resultsSummary && (
-                        <Suspense fallback={null}>{resultsSummary}</Suspense>
-                      )}
-                      {toolbar && (
-                        <Suspense fallback={null}>{toolbar}</Suspense>
-                      )}
-                    </div>
-                  )}
-
-                  {results && (
+                <div className="mt-6 space-y-6">
+                  {filtersPanel && (
                     <Suspense
                       fallback={
                         <Typo v="mute" s="sm">
-                          Carregando resultados...
+                          Carregando filtros...
                         </Typo>
                       }
                     >
-                      {results}
+                      {filtersPanel}
                     </Suspense>
                   )}
+
+                  <div className="space-y-4">
+                    {(resultsSummary || toolbar) && (
+                      <div className="flex items-center justify-between">
+                        {resultsSummary && (
+                          <Suspense fallback={null}>{resultsSummary}</Suspense>
+                        )}
+                        {toolbar && (
+                          <Suspense fallback={null}>{toolbar}</Suspense>
+                        )}
+                      </div>
+                    )}
+                    {results && (
+                      <Suspense
+                        fallback={
+                          <Typo v="mute" s="sm">
+                            Carregando resultados...
+                          </Typo>
+                        }
+                      >
+                        {results}
+                      </Suspense>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </>
             )}
           </SearchRegion>
         )}
