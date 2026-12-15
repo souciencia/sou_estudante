@@ -23,7 +23,7 @@ export const ProfilePermanencia = ({
   const nomeCurso = curso.curso.no_curso
   const grau = curso.curso.no_grau_academico
   const titulo = `${nomeCurso} — ${grau}`
-  const cidade = curso.localizacao.no_municipio
+  const cidade = curso.localizacao.no_municipio === 'Nao Aplicavel' ? undefined : curso.localizacao.no_municipio
   const uf = curso.localizacao?.sg_uf
   const subtitulo =
     [curso.instituicao?.no_ies, getValidSigla(curso.instituicao?.sg_ies)]
