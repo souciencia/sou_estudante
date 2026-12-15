@@ -16,7 +16,6 @@ export interface ProfileLocationProps {
   module?: Module
   variant?: boolean
   campus?: string
-  region?: string
   className?: string
 }
 
@@ -28,7 +27,6 @@ export function ProfileLocation({
   tag,
   module,
   campus,
-  region,
   className,
 }: ProfileLocationProps) {
   const { module: contextModule } = useProfileContext('Profile.Location')
@@ -70,16 +68,7 @@ export function ProfileLocation({
         )}
       </div>
 
-      {tag && region && (
-        <div className="shrink-0 text-right">
-          <span className="mb-[3px] inline-block rounded-full bg-accent-deep px-[9px] py-[2px] font-sans text-xs font-bold text-card-surface">
-            {tag}
-          </span>
-          <p className="text-xs text-fg-muted">{region} · Brasil</p>
-        </div>
-      )}
-
-      {tag && !region && (
+      {tag && (
         <span className="rounded-full bg-accent-deep px-[9px] py-[2px] font-sans text-xs font-bold text-card-surface text-on-dark">
           {tag}
         </span>
